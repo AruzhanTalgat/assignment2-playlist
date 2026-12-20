@@ -1,0 +1,61 @@
+import static java.lang.System.lineSeparator;
+import static java.lang.System.out;
+
+public class Main {
+    public static void main(String[] args) {
+        Artist artist1 = new Artist("Aru Nova", "pop", 2018);
+        Artist artist2 = new Artist("The Weeknd", "R&B", 2010);
+        Song song1 = new Song("My Journey", artist1, 185);
+        Song song2 = new Song("Golden Hour", artist1, 210);
+        Song song3 = new Song("Blinding Lights", artist2, 200);
+        Song song4 = new Song("Save your tears", artist2, 215);
+        Artist invalidArtist = new Artist("", null, 1800);
+        Song invalidSong = new Song("", null, -10);
+        System.out.println("INVALID INPUT:");
+        System.out.println(invalidArtist);
+        System.out.println(invalidSong);
+        Playlist playlist1 = new Playlist("My Favorites", 10);
+        Playlist playlist2 = new Playlist("Study Music", 10);
+        playlist1.add(song1);
+        playlist1.add(song2);
+        playlist1.add(song3);
+        playlist2.add(song3);
+        playlist2.add(song4);
+        playlist2.add(song1);
+        playlist1.playAll();
+        playlist1.playAll();
+        playlist1.playAll();
+        song1.like();
+        song1.like();
+        song2.like();
+        song3.like();
+        song3.like();
+        song3.like();
+        song4.like();
+        System.out.println("\nPLAYLIST 1:");
+        playlist1.printReport();
+        System.out.println("\nPLAYLIST 2:");
+        playlist2.printReport();
+        System.out.println("\nSHARED SONG:");
+        System.out.println(song3.getTitle());
+        System.out.println("Plays in playlist 1: " + playlist1.get(2).getPlays());
+        System.out.println("Plays in playlist 2: " + playlist2.get(0).getPlays());
+        System.out.println("\nMOVE UP:");
+        playlist1.moveUp(2);
+        playlist1.printReport();
+        System.out.println("\nMOST PLAYED");
+        System.out.println(playlist1.mostPlayed());
+        System.out.println("\nREMOVE SONG:");
+        Song removed = playlist1.remove(1);
+        System.out.println("Removed: " + removed);
+        playlist1.printReport();
+        System.out.println("\nTEST ARRAY COPY:");
+        Song[] copy = playlist1.getSongs();
+        copy[0] = song4;
+        System.out.println("Original first song: " + playlist1.get(0).getTitle());
+        System.out.println("Changed copy first song: " + copy[0].getTitle());
+        System.out.println("\nFINAL PLAYLISTS: ");
+        System.out.println(playlist1);
+        System.out.println(playlist2);
+    }
+}
